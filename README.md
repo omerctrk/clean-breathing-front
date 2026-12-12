@@ -1,70 +1,75 @@
-# Getting Started with Create React App
+<div align="center">
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+# Clean Breathing
 
-## Available Scripts
+**Hava kalitesi göstergeleri için etkileşimli harita arayüzü**
 
-In the project directory, you can run:
+![React](https://img.shields.io/badge/React-087EA4?style=flat-square&logo=react&logoColor=white)
+![JavaScript](https://img.shields.io/badge/JavaScript-B58900?style=flat-square&logo=javascript&logoColor=white)
+![Leaflet](https://img.shields.io/badge/Leaflet-199900?style=flat-square&logo=leaflet&logoColor=white)
+![Demo](https://img.shields.io/badge/Durum-Frontend%20Demo-0F766E?style=flat-square)
 
-### `npm start`
+[Özellikler](#özellikler) · [Yerel çalıştırma](#yerel-çalıştırma) · [Proje yapısı](#proje-yapısı) · [Mevcut kapsam](#mevcut-kapsam)
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+</div>
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+---
 
-### `npm test`
+Türkiye'deki şehirler ve haritadan seçilen konumlar üzerinden hava kalitesi göstergelerini sunan React arayüzü.
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+> **Veri durumu:** AQI, kirletici değerleri, sıcaklık, nem ve bölgesel göstergeler mevcut sürümde `src/utils/aqi.js` içinde rastgele üretilir. Bunlar canlı ölçüm verileri değildir.
 
-### `npm run build`
+## Özellikler
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+| Alan | Arayüz davranışı |
+| :--- | :--- |
+| **Konum seçimi** | Şehir listesinden seçim, haritaya tıklama veya işaretçiyi sürükleme |
+| **Harita** | Leaflet üzerinde OpenStreetMap harita katmanı |
+| **Hava kalitesi** | AQI değeri, renkli durum göstergeleri ve seviye açıklamaları |
+| **Kirleticiler** | PM2.5, PM10, NO₂, SO₂ ve CO göstergeleri |
+| **Ek bilgiler** | Sıcaklık, nem, nüfus, yoğunluk ve yakınlık için demo değerler |
+| **Giriş arayüzü** | Harici bir backend'in Google giriş adresine yönlendirme |
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+## Teknolojiler
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+**React 19 · JavaScript · CSS · Leaflet 1.9.4 · OpenStreetMap · Font Awesome**
 
-### `npm run eject`
+Proje Create React App / `react-scripts` tabanlıdır. Leaflet dosyaları CDN üzerinden yüklenir; harita katmanları için internet bağlantısı gerekir.
 
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
+## Yerel çalıştırma
 
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+Node.js ve npm kurulu bir ortamda:
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
+```bash
+git clone https://github.com/omerctrk/clean-breathing-front.git
+cd clean-breathing-front
+npm ci
+npm start
+```
 
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
+Arayüz: [http://localhost:3000](http://localhost:3000)
 
-## Learn More
+| Komut | Açıklama |
+| :--- | :--- |
+| `npm start` | Geliştirme sunucusunu başlatır |
+| `npm test` | Test çalıştırıcısını etkileşimli izleme modunda açar |
+| `npm run build` | Yayına hazırlanan çıktıyı `build/` klasörüne üretir |
 
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
+## Proje yapısı
 
-To learn React, check out the [React documentation](https://reactjs.org/).
+| Yol | İçerik |
+| :--- | :--- |
+| `src/App.js` | Ana uygulama bileşimi |
+| `src/components/` | Başlık, harita, AQI bilgisi, seviye açıklamaları ve alt bilgi |
+| `src/hooks/useMap.js` | Harita kurulumu ve konum etkileşimleri |
+| `src/hooks/useGoogleAuth.js` | Google giriş yönlendirmesi |
+| `src/constants/` | Şehirler ve AQI seviye tanımları |
+| `src/utils/aqi.js` | Rastgele demo verilerinin üretilmesi ve göstergelerin güncellenmesi |
+| `src/styles/` | Arayüz stilleri |
+| `public/` | Statik dosyalar |
 
-### Code Splitting
+## Mevcut kapsam
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
+Bu depo yalnızca frontend'i içerir. Canlı hava kalitesi servisinden veri alma mevcut uygulamanın parçası değildir. Google giriş düğmesi ayrı bir backend adresine yönlenir; kimlik doğrulamanın çalışması o servisin kullanılabilirliğine bağlıdır.
 
-### Analyzing the Bundle Size
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
-
-### Making a Progressive Web App
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
-
-### Advanced Configuration
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
-
-### Deployment
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
-
-### `npm run build` fails to minify
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+Gerçek veri entegrasyonu ve backend kurulumu, bu frontend'in yerel olarak görüntülenmesinden ayrı işlerdir.
